@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to AgroYouth — Growing Careers in Agriculture</title>
+<meta name="description" content="Meet AgroYouth: a platform connecting young South Africans with agricultural jobs, training, funding and mentorship. Log in or register to get started.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#2E7D32; --emerald:#43A047; --lime:#81C784; --white:#FFFFFF;
+  --gray:#F5F5F5; --sky:#4FC3F7; --brown:#8D6E63; --gold:#FBC02D;
+  --ink:#122016; --ink-soft:#3d4f43; --line:#e1e7e2;
+  --display:'Space Grotesk',sans-serif; --body:'Inter',sans-serif; --mono:'JetBrains Mono',monospace;
+  --shadow:0 20px 50px -20px rgba(20,40,25,0.35);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:var(--body); color:var(--ink); background:var(--white); line-height:1.6; -webkit-font-smoothing:antialiased;}
+h1,h2,h3{font-family:var(--display); line-height:1.12; letter-spacing:-0.01em; font-weight:600;}
+a{color:inherit;}
+img{max-width:100%; display:block;}
+button{font-family:inherit; cursor:pointer;}
+.eyebrow{font-family:var(--mono); text-transform:uppercase; letter-spacing:0.12em; font-size:0.76rem; color:var(--lime); font-weight:600; display:inline-flex; align-items:center; gap:8px;}
+.eyebrow::before{content:''; width:18px; height:2px; background:var(--gold); display:inline-block; border-radius:2px;}
+
+.shell{min-height:100vh; display:grid; grid-template-columns:1.15fr 1fr;}
+
+/* ===== LEFT: STORY / INTRO ===== */
+.intro-side{
+  position:relative; overflow:hidden; color:#fff;
+  background:linear-gradient(160deg,#0d2313 0%, #163e1f 45%, #1f5a2c 100%);
+  padding:56px 60px; display:flex; flex-direction:column; justify-content:space-between;
+}
+.intro-side::before{
+  content:''; position:absolute; inset:0;
+  background:url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=1800&auto=format&fit=crop') center/cover;
+  opacity:0.4; mix-blend-mode:luminosity;
+}
+.intro-side::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,25,13,0.5) 0%, rgba(10,25,13,0.86) 100%);}
+.intro-content{position:relative; z-index:1;}
+.back-home{display:inline-flex; align-items:center; gap:8px; font-size:0.88rem; color:#cfe4d2; margin-bottom:50px; transition:.2s;}
+.back-home:hover{color:var(--lime);}
+.logo{font-family:var(--display); font-weight:700; font-size:1.3rem; display:flex; align-items:center; gap:8px; margin-bottom:34px;}
+.intro-content h1{font-size:clamp(2rem,3.4vw,2.9rem); margin-bottom:22px; max-width:520px;}
+.intro-content > p.lead{color:#dfeee2; font-size:1.08rem; max-width:480px; margin-bottom:36px;}
+.pillars{display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:520px; position:relative; z-index:1;}
+.pillar{background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:16px 18px; backdrop-filter:blur(6px);}
+.pillar .ic{font-size:1.3rem; margin-bottom:8px; display:block;}
+.pillar h4{font-size:0.92rem; margin-bottom:4px; font-family:var(--body); font-weight:600;}
+.pillar p{font-size:0.78rem; color:#c6ddc9;}
+.intro-stats{position:relative; z-index:1; display:flex; gap:36px; margin-top:44px; flex-wrap:wrap;}
+.intro-stats div b{display:block; font-family:var(--display); font-size:1.5rem; color:var(--gold);}
+.intro-stats div span{font-size:0.78rem; color:#c6ddc9;}
+
+/* ===== RIGHT: LOGIN / REGISTER ===== */
+.auth-side{display:flex; align-items:center; justify-content:center; padding:40px; background:var(--gray);}
+.auth-card{width:100%; max-width:400px;}
+.auth-card > p.eyebrow{color:var(--emerald); margin-bottom:10px;}
+.auth-card h2{font-size:1.7rem; margin-bottom:8px;}
+.auth-card > p.sub{color:var(--ink-soft); font-size:0.92rem; margin-bottom:28px;}
+.tabs{display:flex; background:var(--white); border:1px solid var(--line); border-radius:100px; padding:5px; margin-bottom:28px;}
+.tabs button{flex:1; padding:11px 0; border-radius:100px; font-weight:600; font-size:0.9rem; color:var(--ink-soft); background:none; transition:.25s; border:none;}
+.tabs button.active{background:var(--forest); color:#fff;}
+.panel{display:none;}
+.panel.active{display:block; animation:fadeUp .35s ease;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+.field{margin-bottom:18px;}
+.field label{display:block; font-size:0.84rem; font-weight:600; margin-bottom:7px;}
+.field input, .field select{width:100%; padding:13px 16px; border-radius:10px; border:1.5px solid var(--line); font-size:0.92rem; background:var(--white); outline:none; transition:.2s; font-family:inherit;}
+.field input:focus, .field select:focus{border-color:var(--forest); box-shadow:0 0 0 3px rgba(46,125,50,0.14);}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.remember-row{display:flex; justify-content:space-between; align-items:center; font-size:0.85rem; color:var(--ink-soft); margin-bottom:22px;}
+.remember-row label{display:flex; align-items:center; gap:8px; cursor:pointer;}
+.remember-row a{color:var(--forest); font-weight:600; text-decoration:none;}
+.remember-row a:hover{text-decoration:underline;}
+.btn-submit{width:100%; padding:15px; border-radius:100px; background:var(--forest); color:#fff; border:none; font-weight:600; font-size:0.96rem; box-shadow:0 12px 28px -10px rgba(46,125,50,0.5); transition:transform .2s ease, background .2s;}
+.btn-submit:hover{transform:translateY(-2px); background:#1e5a22;}
+.divider{display:flex; align-items:center; gap:14px; margin:24px 0; color:var(--ink-soft); font-size:0.8rem;}
+.divider::before, .divider::after{content:''; flex:1; height:1px; background:var(--line);}
+.social-auth{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.social-auth button{padding:12px; border-radius:10px; border:1.5px solid var(--line); background:#fff; font-size:0.86rem; font-weight:600; display:flex; align-items:center; justify-content:center; gap:8px; transition:.2s; cursor:pointer;}
+.social-auth button:hover{border-color:var(--forest); background:var(--gray);}
+.role-select{margin-bottom:18px;}
+.success-msg{display:none; background:#eaf6ec; border:1.5px solid var(--emerald); color:var(--forest); padding:14px 16px; border-radius:12px; font-size:0.88rem; margin-top:18px; font-weight:600;}
+.success-msg.show{display:block; animation:fadeUp .35s ease;}
+.terms{font-size:0.78rem; color:var(--ink-soft); margin-top:16px;}
+.terms a{color:var(--forest); font-weight:600; text-decoration:none;}
+.terms a:hover{text-decoration:underline;}
+
+/* Password container with toggle */
+.password-container{position:relative;}
+.password-container input{padding-right:48px;}
+.toggle-password{position:absolute; right:14px; top:50%; transform:translateY(-50%); cursor:pointer; font-size:1.2rem; user-select:none; background:none; border:none; padding:4px;}
+
+@media (max-width:920px){
+  .shell{grid-template-columns:1fr;}
+  .intro-side{padding:44px 28px;}
+  .pillars{grid-template-columns:1fr 1fr;}
+  .auth-side{padding:36px 24px;}
+}
+@media (max-width:480px){
+  .pillars{grid-template-columns:1fr;}
+  .row2{grid-template-columns:1fr;}
+  .intro-stats{flex-direction:column; gap:12px;}
+}
+@media (prefers-reduced-motion:reduce){ *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;} }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ LEFT: PROJECT INTRODUCTION ============ -->
+  <div class="intro-side">
+    <div class="intro-content">
+      <div class="logo">🌱 AgroYouth</div>
+      <p class="eyebrow">Welcome</p>
+      <h1 style="margin-top:14px;">One account. Every path into agriculture.</h1>
+      <p class="lead">AgroYouth is a digital platform built to reduce youth unemployment by connecting young people to agricultural jobs, training, funding and mentorship — and turning farming into a modern, technology-driven career.</p>
+
+      <div class="pillars">
+        <div class="pillar"><span class="ic">💼</span><h4>Find Jobs</h4><p>Browse real agricultural roles hiring now.</p></div>
+        <div class="pillar"><span class="ic">🎓</span><h4>Get Trained</h4><p>Courses in modern, tech-driven farming.</p></div>
+        <div class="pillar"><span class="ic">🏦</span><h4>Access Funding</h4><p>Grants and support to start your business.</p></div>
+        <div class="pillar"><span class="ic">🧑‍🌾</span><h4>Find a Mentor</h4><p>Learn directly from industry experts.</p></div>
+      </div>
+    </div>
+
+    <div class="intro-stats">
+      <div><b>38,000+</b><span>youth trained</span></div>
+      <div><b>12,400+</b><span>jobs listed</span></div>
+      <div><b>2,150+</b><span>businesses created</span></div>
+    </div>
+  </div>
+
+  <!-- ============ RIGHT: LOGIN / REGISTER ============ -->
+  <div class="auth-side">
+    <div class="auth-card">
+      <p class="eyebrow">Get Started</p>
+      <h2 id="authHeading">Welcome back</h2>
+      <p class="sub" id="authSub">Log in to continue building your agricultural career.</p>
+
+      <div class="tabs">
+        <button type="button" id="tabLogin" class="active" data-tab="login">Login</button>
+        <button type="button" id="tabRegister" data-tab="register">Register</button>
+      </div>
+
+      <!-- ===== LOGIN PANEL ===== -->
+      <form class="panel active" id="loginPanel" onsubmit="handleSubmit(event,'login')">
+        <div class="field">
+          <label for="loginEmail">Email address</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="password-container">
+            <input type="password" id="loginPassword" required placeholder="Enter your password">
+            <button type="button" class="toggle-password" onclick="togglePassword('loginPassword', this)">👁️</button>
+          </div>
+        </div>
+        <div class="remember-row">
+          <label><input type="checkbox" style="width:auto; margin-right:4px;"> Remember me</label>
+          <a href="Forgot.html">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn-submit">Log In</button>
+
+        <div class="divider">or continue with</div>
+        <div class="social-auth">
+          <button type="button">🟢 Google</button>
+          <button type="button">📘 Facebook</button>
+        </div>
+        <div class="success-msg" id="loginSuccess">✓ Welcome back! Redirecting you to the platform…</div>
+      </form>
+
+      <!-- ===== REGISTER PANEL ===== -->
+      <form class="panel" id="registerPanel" onsubmit="handleSubmit(event,'register')">
+        <div class="row2">
+          <div class="field">
+            <label for="firstName">First name</label>
+            <input type="text" id="firstName" required placeholder="Thabo">
+          </div>
+          <div class="field">
+            <label for="lastName">Last name</label>
+            <input type="text" id="lastName" required placeholder="Nkosi">
+          </div>
+        </div>
+        <div class="field">
+          <label for="regEmail">Email address</label>
+          <input type="email" id="regEmail" required placeholder="you@example.com">
+        </div>
+        <div class="field role-select">
+          <label for="regRole">I am joining as a...</label>
+          <select id="regRole" required>
+            <option value="">Select your role</option>
+            <option>Student</option>
+            <option>Graduate</option>
+            <option>Farmer</option>
+            <option>Entrepreneur</option>
+            <option>Employer / Partner</option>
+            <option>Mentor</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="regPassword">Password</label>
+          <div class="password-container">
+            <input type="password" id="regPassword" required placeholder="Create a strong password">
+            <button type="button" class="toggle-password" onclick="togglePassword('regPassword', this)">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">Create Account</button>
+        <p class="terms">By registering, you agree to AgroYouth's <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+        <div class="success-msg" id="registerSuccess">✓ Account created! Redirecting you to the platform…</div>
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ===== TAB SWITCHING =====
+const tabLogin = document.getElementById('tabLogin');
+const tabRegister = document.getElementById('tabRegister');
+const loginPanel = document.getElementById('loginPanel');
+const registerPanel = document.getElementById('registerPanel');
+const authHeading = document.getElementById('authHeading');
+const authSub = document.getElementById('authSub');
+
+function showTab(tab){
+  const isLogin = tab === 'login';
+  tabLogin.classList.toggle('active', isLogin);
+  tabRegister.classList.toggle('active', !isLogin);
+  loginPanel.classList.toggle('active', isLogin);
+  registerPanel.classList.toggle('active', !isLogin);
+  authHeading.textContent = isLogin ? 'Welcome back' : 'Join AgroYouth';
+  authSub.textContent = isLogin
+    ? 'Log in to continue building your agricultural career.'
+    : 'Create an account to unlock jobs, training and funding.';
+}
+tabLogin.addEventListener('click', ()=> showTab('login'));
+tabRegister.addEventListener('click', ()=> showTab('register'));
+
+// ===== PASSWORD TOGGLE =====
+function togglePassword(inputId, btn){
+  const input = document.getElementById(inputId);
+  if(!input) return;
+  const isPassword = input.type === 'password';
+  input.type = isPassword ? 'text' : 'password';
+  btn.textContent = isPassword ? '🙈' : '👁️';
+}
+
+// ===== VALIDATION =====
+function validateLogin(){
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  if(!email || !password){
+    alert('Please fill in all fields.');
+    return false;
+  }
+  if(!email.includes('@') || !email.includes('.')){
+    alert('Please enter a valid email address.');
+    return false;
+  }
+  if(password.length < 6){
+    alert('Password must be at least 6 characters.');
+    return false;
+  }
+  return true;
+}
+
+function validateRegister(){
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName = document.getElementById('lastName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const role = document.getElementById('regRole').value;
+  const password = document.getElementById('regPassword').value;
+
+  if(!firstName || !lastName || !email || !role || !password){
+    alert('Please fill in all fields.');
+    return false;
+  }
+  if(!email.includes('@') || !email.includes('.')){
+    alert('Please enter a valid email address.');
+    return false;
+  }
+  if(password.length < 6){
+    alert('Password must be at least 6 characters.');
+    return false;
+  }
+  return true;
+}
+
+// ===== FORM SUBMIT HANDLER =====
+function handleSubmit(e, type){
+  e.preventDefault();
+
+  if(type === 'login' && !validateLogin()) return;
+  if(type === 'register' && !validateRegister()) return;
+
+  // Hide any existing success messages
+  document.querySelectorAll('.success-msg').forEach(msg => msg.classList.remove('show'));
+
+  const msg = document.getElementById(type === 'login' ? 'loginSuccess' : 'registerSuccess');
+  msg.classList.add('show');
+
+  // Disable submit button to prevent double-clicks
+  const btn = e.target.querySelector('.btn-submit');
+  if(btn){
+    btn.disabled = true;
+    btn.textContent = type === 'login' ? 'Logging in…' : 'Creating account…';
+  }
+
+  setTimeout(() => {
+    window.location.href = 'HOME.html';
+  }, 1500);
+}
+
+// ===== PRESELECT TAB FROM URL HASH =====
+if(window.location.hash === '#register') showTab('register');
+</script>
+
+</body>
+</html>
